@@ -351,12 +351,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50/60 to-sky-50 text-slate-800">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
         body, * {
           font-family: 'Poppins', sans-serif;
         }
         .font-cert-title {
-          font-family: 'Cinzel', serif;
+          font-family: 'Citadel Script', 'Great Vibes', cursive;
         }
         .font-cert-serif {
           font-family: 'Playfair Display', serif;
@@ -1161,28 +1161,49 @@ export default function App() {
                   <div className="absolute top-0 left-0 w-36 h-36 bg-gradient-to-br from-indigo-200/50 to-transparent rounded-br-full pointer-events-none" />
                   <div className="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-amber-200/50 to-transparent rounded-tl-full pointer-events-none" />
 
+                  {/* Latar Belakang Siluet Kuala Lumpur (Kelabu Cerah) */}
+                  <svg
+                    viewBox="0 0 1200 320"
+                    className="absolute bottom-0 left-0 right-0 w-full h-44 md:h-56 text-slate-200/75 pointer-events-none select-none"
+                    fill="currentColor"
+                    preserveAspectRatio="xMidYMax slice"
+                  >
+                    {/* Bangunan rendah kiri & kanan */}
+                    <path d="M0 320 V240 H50 V200 H90 V250 H140 V180 H195 V230 H240 V320 Z" />
+                    <path d="M260 320 V210 H310 V260 H355 V170 H410 V220 H440 V320 Z" />
+                    {/* Menara KL */}
+                    <path d="M478 320 V110 H486 V70 H490 V35 H494 V70 H498 V110 H506 V320 Z" />
+                    <ellipse cx="492" cy="118" rx="22" ry="12" />
+                    <rect x="476" y="128" width="32" height="10" rx="2" />
+                    {/* Menara Berkembar Petronas (KLCC) */}
+                    {/* Menara 1 */}
+                    <path d="M565 320 V160 H573 V125 H580 V95 H587 V68 H592 V42 L595 15 L598 42 V68 H603 V95 H610 V125 H617 V160 H625 V320 Z" />
+                    {/* Menara 2 */}
+                    <path d="M675 320 V160 H683 V125 H690 V95 H697 V68 H702 V42 L705 15 L708 42 V68 H713 V95 H720 V125 H727 V160 H735 V320 Z" />
+                    {/* Jejantas (Skybridge) */}
+                    <rect x="625" y="192" width="50" height="8" />
+                    <path d="M625 225 L650 200 L675 225" fill="none" stroke="currentColor" strokeWidth="4" />
+                    {/* Bangunan kanan */}
+                    <path d="M770 320 V220 H820 V175 H870 V240 H910 V190 H965 V250 H1020 V185 H1080 V240 H1130 V205 H1200 V320 Z" />
+                  </svg>
+
                   <div className="relative z-10 border-2 border-amber-500/70 rounded-2xl p-6 md:p-12">
                     <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
                       Pengiktirafan Rasmi
                     </div>
 
-                    <h2 className="font-cert-title text-3xl md:text-5xl font-bold text-indigo-950 tracking-wide mb-3">
-                      SIJIL PENYERTAAN
+                    <h2 className="font-cert-title text-4xl md:text-6xl font-bold text-indigo-950 tracking-wide mb-3">
+                      Sijil Penyertaan
                     </h2>
                     <p className="font-cert-serif italic text-slate-500 text-sm md:text-base mb-8">
                       Dengan ini disahkan bahawa
                     </p>
 
-                    <div className="border-b-2 border-indigo-900/30 inline-block px-8 pb-2 mb-3">
+                    <div className="border-b-2 border-indigo-900/30 inline-block px-8 pb-2 mb-6">
                       <p className="text-xl md:text-3xl font-bold text-indigo-900 uppercase tracking-wide">
                         {profile.nama || 'NAMA PENUH PESERTA'}
                       </p>
                     </div>
-                    {profile.ic && (
-                      <p className="text-xs font-semibold text-slate-500 tracking-widest mb-6">
-                        NO. KP: {profile.ic} {profile.unit ? `• ${profile.unit}` : ''}
-                      </p>
-                    )}
 
                     <p className="text-sm md:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed mt-2">
                       telah menyertai dengan jayanya
@@ -1197,25 +1218,15 @@ export default function App() {
                       (Nilai Jam: {totalHours} jam)
                     </p>
 
-                    {/* Tandatangan Setiausaha Bahagian (J) sahaja */}
+                    {/* Tandatangan Asal (Fail PNG Lut Sinar) */}
                     <div className="mt-10 flex flex-col items-center justify-center">
-                      <svg
-                        viewBox="0 0 220 90"
-                        className="w-44 h-20 text-slate-900 -mb-2"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M22 72 C18 35, 32 10, 42 18 C48 24, 48 60, 52 72" />
-                        <path d="M52 46 C58 18, 72 8, 78 24 C82 36, 78 62, 86 68 C94 74, 100 50, 108 54 C114 58, 112 70, 118 68 C126 64, 130 48, 136 56 C140 62, 140 72, 146 66 C152 60, 156 28, 162 24 C166 22, 164 62, 170 68 C176 74, 182 54, 186 44" />
-                        <circle cx="188" cy="26" r="4" fill="currentColor" stroke="none" />
-                        <path d="M62 78 L196 72" strokeWidth="4" />
-                      </svg>
+                      <img
+                        src="/signature.png"
+                        alt="Tandatangan Setiausaha Bahagian (J)"
+                        className="h-20 md:h-24 w-auto object-contain mix-blend-multiply -mb-2 pointer-events-none select-none"
+                      />
                       <div className="w-56 border-b border-slate-500 mb-2"></div>
                       <p className="text-sm font-bold text-slate-900">Setiausaha Bahagian (J)</p>
-                      <p className="text-xs text-slate-500">Urus Setia Mesyuarat Unit J & IO</p>
                     </div>
                   </div>
                 </div>
