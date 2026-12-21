@@ -1226,7 +1226,8 @@ export default function App() {
                         className="h-20 md:h-24 w-auto object-contain mix-blend-multiply -mb-2 pointer-events-none select-none"
                       />
                       <div className="w-56 border-b border-slate-500 mb-2"></div>
-                      <p className="text-sm font-bold text-slate-900">Setiausaha Bahagian (J)</p>
+                      <p className="text-sm font-bold text-slate-900">Marlia binti Mamat</p>
+                      <p className="text-sm font-semibold text-slate-700">Setiausaha Bahagian (J)</p>
                     </div>
                   </div>
                 </div>
