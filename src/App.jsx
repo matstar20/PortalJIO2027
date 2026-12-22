@@ -1206,32 +1206,32 @@ export default function App() {
                     <p className="mt-5 text-sm font-bold text-indigo-800">
                       (Nilai Jam: {totalHours} jam)
                     </p>
-
-                    {/* Tandatangan Asal (Fail PNG Lut Sinar) */}
-                    <div className="mt-10 flex flex-col items-center justify-center relative">
-                      <img
-                        src="/signature.png"
-                        alt="Tandatangan Setiausaha Bahagian (J)"
-                        className="h-20 md:h-24 w-auto object-contain mix-blend-multiply -mb-2 pointer-events-none select-none"
-                      />
-                      <div className="w-56 border-b border-slate-500 mb-2"></div>
-                      <p className="text-sm font-bold text-slate-900">Marlia binti Mamat</p>
-                      <p className="text-sm font-semibold text-slate-700">Setiausaha Bahagian (J)</p>
-
-                      {/* Logo Certificate Seal Emas (Latar Belakang Lut Sinar) */}
+                    {/* Tandatangan Asal, Cert Seal (Kiri) & Cop Jabatan (Kanan) */}
+                    <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10 relative">
+                      {/* Logo Certificate Seal Emas (Sebelah Kiri - Dibesarkan ~30%, Transparent) */}
                       <img
                         src="/cert-seal.jpg"
                         alt="Mohor Rasmi Sijil"
-                        className="hidden sm:block absolute right-0 md:right-4 bottom-0 h-24 md:h-32 w-auto object-contain mix-blend-multiply pointer-events-none select-none"
+                        className="h-32 md:h-40 w-auto object-contain mix-blend-multiply pointer-events-none select-none shrink-0"
                       />
-                    </div>
 
-                    {/* Paparan Seal untuk skrin telefon kecil supaya tidak bertindih dengan teks */}
-                    <div className="sm:hidden mt-6 flex justify-center">
+                      {/* Tandatangan (Tengah) */}
+                      <div className="flex flex-col items-center justify-center">
+                        <img
+                          src="/signature.png"
+                          alt="Tandatangan Setiausaha Bahagian (J)"
+                          className="h-20 md:h-24 w-auto object-contain mix-blend-multiply -mb-2 pointer-events-none select-none"
+                        />
+                        <div className="w-56 border-b border-slate-500 mb-2"></div>
+                        <p className="text-sm font-bold text-slate-900">Marlia binti Mamat</p>
+                        <p className="text-sm font-semibold text-slate-700">Setiausaha Bahagian (J)</p>
+                      </div>
+
+                      {/* Cop Jabatan (Sebelah Kanan - Transparent) */}
                       <img
-                        src="/cert-seal.jpg"
-                        alt="Mohor Rasmi Sijil"
-                        className="h-24 w-auto object-contain mix-blend-multiply pointer-events-none select-none"
+                        src="/cop.jpg"
+                        alt="Cop Rasmi Jabatan Perdana Menteri"
+                        className="h-28 md:h-32 w-auto object-contain mix-blend-multiply opacity-90 pointer-events-none select-none shrink-0"
                       />
                     </div>
                   </div>
