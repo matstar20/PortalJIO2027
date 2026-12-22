@@ -35,22 +35,22 @@ const SESSIONS = [
   {
     id: 'sesi-1',
     day: 'Hari 1 • 8 Januari 2027',
-    time: '3:00 PTG - 5:00 PTG',
+    time: '3:30 PTG - 6:00 PTG',
     title: 'Sesi 1: Pembentangan Pencapaian 2026 dan Perancangan 2027',
     location: 'Dewan Utama, The Pearl Hotel KL',
-    speaker: 'Urus Setia / Pembentang',
-    startTime: '2027-01-08T15:00:00+08:00',
-    hours: 2,
+    speaker: '-',
+    startTime: '2027-01-08T15:30:00+08:00',
+    hours: 2.5,
     defaultCode: 'BERSAMA',
   },
   {
     id: 'sesi-2',
     day: 'Hari 1 • 8 Januari 2027',
-    time: '8:00 MLM - 10:00 MLM',
-    title: 'Sesi 2: Taklimat Unit Sumber Manusia',
+    time: '8:15 MLM - 10:15 MLM',
+    title: 'Sesi 2: Taklimat Unit Pentadbiran',
     location: 'Dewan Utama, The Pearl Hotel KL',
-    speaker: 'Mohd Naszeri Bin Jaiman',
-    startTime: '2027-01-08T20:00:00+08:00',
+    speaker: 'Wan Ruzanna Binti Samad',
+    startTime: '2027-01-08T20:15:00+08:00',
     hours: 2,
     defaultCode: 'KITA',
   },
@@ -69,9 +69,9 @@ const SESSIONS = [
     id: 'sesi-4',
     day: 'Hari 2 • 9 Januari 2027',
     time: '11:00 PG - 1:00 PTG',
-    title: 'Sesi 4: Taklimat Unit Pentadbiran',
+    title: 'Sesi 4: Taklimat Unit Sumber Manusia',
     location: 'Dewan Utama, The Pearl Hotel KL',
-    speaker: 'Wan Ruzanna Binti Samad',
+    speaker: 'Mohd Naszeri Bin Jaiman',
     startTime: '2027-01-09T11:00:00+08:00',
     hours: 2,
     defaultCode: 'SINERGI',
@@ -79,13 +79,24 @@ const SESSIONS = [
   {
     id: 'sesi-5',
     day: 'Hari 2 • 9 Januari 2027',
-    time: '2:30 PTG - 5:00 PTG',
+    time: '2:30 PTG - 4:30 PTG',
     title: 'Sesi 5: Taklimat Unit Teknologi Maklumat',
     location: 'Dewan Utama, The Pearl Hotel KL',
-    speaker: 'Nor Ezura Binti Bahrin',
+    speaker: 'Mohd Yusof bin Abu Samah & Mohd Yusry bin Mat Isa',
     startTime: '2027-01-09T14:30:00+08:00',
-    hours: 2.5,
+    hours: 2,
     defaultCode: 'PASTI',
+  },
+  {
+    id: 'sesi-6',
+    day: 'Hari 2 • 9 Januari 2027',
+    time: '4:30 PTG - 5:30 PTG',
+    title: 'Sesi 6: Pembentangan Resolusi',
+    location: 'Dewan Utama, The Pearl Hotel KL',
+    speaker: 'SUB (J)',
+    startTime: '2027-01-09T16:30:00+08:00',
+    hours: 1,
+    defaultCode: 'SUKSES',
   },
   {
     id: 'sesi-dinner',
@@ -93,22 +104,22 @@ const SESSIONS = [
     time: '8:00 MLM',
     title: 'Makan Malam',
     location: 'The Pearl Hotel KL',
-    speaker: 'Urus Setia Program',
+    speaker: '-',
     startTime: '2027-01-09T20:00:00+08:00',
     isSpecial: true,
     hours: 0,
     noAttendance: true,
   },
   {
-    id: 'sesi-6',
+    id: 'sesi-7',
     day: 'Hari 3 • 10 Januari 2027',
     time: '8:30 PG - 10:30 PG',
-    title: 'Sesi 6: Pembentangan Resolusi, Rumusan & Majlis Penutup',
+    title: 'Sesi 7: Rumusan & Majlis Penutup',
     location: 'Dewan Utama, The Pearl Hotel KL',
-    speaker: 'Pengarah Bahagian',
+    speaker: '-',
     startTime: '2027-01-10T08:30:00+08:00',
     hours: 2,
-    defaultCode: 'SUKSES',
+    defaultCode: 'MENANTI',
   },
 ];
 
@@ -172,12 +183,12 @@ export default function App() {
     }
   });
 
-  const [testMode, setTestMode] = useState(false);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
   const [adminPasswordInput, setAdminPasswordInput] = useState('');
   const [loadingSession, setLoadingSession] = useState(null);
   const [showRegModal, setShowRegModal] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [enableFeedbackAndCert, setEnableFeedbackAndCert] = useState(() => {
     try {
       return localStorage.getItem('ujio_enable_feedback_cert') === 'true';
@@ -251,10 +262,8 @@ export default function App() {
     }
   };
 
-  const isSessionOpen = (startTime) => {
-    if (testMode) return true;
-    return Date.now() >= new Date(startTime).getTime();
-  };
+  // Semua sesi sentiasa aktif (tidak disekat mengikut masa; tetap perlukan kod sesi)
+  const isSessionOpen = () => true;
 
   const handleRegistration = async (e) => {
     e.preventDefault();
@@ -317,6 +326,7 @@ export default function App() {
       masa: new Date().toLocaleString('ms-MY'),
     });
     setFeedbackDone(true);
+    setShowFeedbackModal(true);
     if (res.demo) {
       showToast('Terima kasih! Maklum balas disimpan & E-Sijil dibuka.', 'success');
     } else {
@@ -337,10 +347,10 @@ export default function App() {
   };
 
   // Tab Maklum Balas & E-Sijil hanya aktif apabila diaktifkan oleh Admin (Tetapan Urus Setia)
-  const isFeedbackOpen = enableFeedbackAndCert || testMode;
-  const isCertificateOpen = (enableFeedbackAndCert || testMode) && feedbackDone;
+  const isFeedbackOpen = enableFeedbackAndCert;
+  const isCertificateOpen = enableFeedbackAndCert && feedbackDone;
 
-  // Kira jumlah jam automatik berdasarkan sesi yang disahkan hadir (tidak termasuk Makan Malam BBQ)
+  // Kira jumlah jam automatik berdasarkan sesi yang disahkan hadir (tidak termasuk Makan Malam)
   const totalHours = ATTENDANCE_SESSIONS.reduce(
     (sum, sesi) => (attendance[sesi.id] ? sum + (sesi.hours || 0) : sum),
     0
@@ -435,7 +445,7 @@ export default function App() {
               const isActive = activeTab === item.id;
               const isLockedTab =
                 (item.id === 'feedback' || item.id === 'sijil') &&
-                !(enableFeedbackAndCert || testMode);
+                !enableFeedbackAndCert;
 
               return (
                 <button
@@ -522,7 +532,7 @@ export default function App() {
                 <div>
                   <h3 className="font-semibold text-sky-900">Lokasi Program</h3>
                   <p className="text-base font-bold text-slate-800 mt-1">The Pearl Hotel, KL</p>
-                  <p className="text-xs text-slate-600 mt-1">8 Januari (3:00 PTG) – 10 Januari 2027 (12:00 TGH)</p>
+                  <p className="text-xs text-slate-600 mt-1">8 Januari (2:30 PTG) – 10 Januari 2027 (12:00 TGH)</p>
                 </div>
               </div>
 
@@ -627,27 +637,6 @@ export default function App() {
                       <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-emerald-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
                       <span className="text-xs font-semibold text-indigo-900">
                         {enableFeedbackAndCert ? 'Dibuka' : 'Tutup'}
-                      </span>
-                    </label>
-                  </div>
-
-                  <div className="pt-3 border-t border-indigo-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div>
-                      <h3 className="text-sm font-bold text-indigo-900">Mod Ujian Urus Setia</h3>
-                      <p className="text-xs text-indigo-700">
-                        Aktifkan suis ini untuk membuka semua butang sesi sebelum tarikh 8 Januari 2027 bagi tujuan ujian.
-                      </p>
-                    </div>
-                    <label className="inline-flex items-center cursor-pointer gap-2">
-                      <input
-                        type="checkbox"
-                        checked={testMode}
-                        onChange={(e) => setTestMode(e.target.checked)}
-                        className="sr-only peer"
-                      />
-                      <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-indigo-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
-                      <span className="text-xs font-semibold text-indigo-900">
-                        {testMode ? 'Aktif' : 'Tutup'}
                       </span>
                     </label>
                   </div>
@@ -779,7 +768,7 @@ export default function App() {
         {activeTab === 'tentatif' && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-bold text-slate-800">Atur Cara Program (3 Hari 2 Malam)</h2>
+              <h2 className="text-2xl font-bold text-slate-800">Atur Cara Program</h2>
               <p className="text-sm text-slate-500 mt-1">
                 The Pearl Hotel, Kuala Lumpur • 8 hingga 10 Januari 2027
               </p>
@@ -1095,12 +1084,12 @@ export default function App() {
                   <Lock className="w-8 h-8" />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-2">
-                  {!(enableFeedbackAndCert || testMode)
+                  {!enableFeedbackAndCert
                     ? 'Tab E-Sijil Belum Dibuka'
                     : 'Sila Lengkapkan Maklum Balas Dahulu'}
                 </h2>
                 <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-                  {!(enableFeedbackAndCert || testMode) ? (
+                  {!enableFeedbackAndCert ? (
                     <>
                       E-Sijil penyertaan hanya akan diaktifkan oleh urus setia selepas mesyuarat selesai.
                       Pastikan anda mengesahkan kehadiran bagi setiap sesi untuk mengumpul nilai jam kursus anda.
@@ -1117,7 +1106,7 @@ export default function App() {
                   {ATTENDANCE_SESSIONS.length} sesi)
                 </div>
                 <div className="mt-6 flex flex-col items-center gap-3">
-                  {enableFeedbackAndCert || testMode ? (
+                  {enableFeedbackAndCert ? (
                     <button
                       onClick={() => setActiveTab('feedback')}
                       className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-semibold shadow hover:opacity-95 transition"
@@ -1258,6 +1247,38 @@ export default function App() {
         </div>
       )}
 
+      {/* Popup Modal Berjaya Hantar Maklum Balas */}
+      {showFeedbackModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-7 text-center border border-indigo-100">
+            <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-9 h-9" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-800 mb-2">Maklum Balas Berjaya Dihantar</h3>
+            <p className="text-sm text-slate-600 leading-relaxed mb-6">
+              Terima kasih atas maklum balas anda. Akses ke <strong>E-Sijil</strong> kini telah dibuka.
+            </p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowFeedbackModal(false)}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition"
+              >
+                OK, Tutup
+              </button>
+              <button
+                onClick={() => {
+                  setShowFeedbackModal(false);
+                  setActiveTab('sijil');
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow hover:opacity-95 transition"
+              >
+                Lihat E-Sijil
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Popup Modal Kata Kunci Tetapan Urus Setia */}
       {showAdminLoginModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
@@ -1302,8 +1323,9 @@ export default function App() {
         </div>
       )}
 
-      <footer className="text-center py-6 text-xs text-slate-500 mt-8 border-t border-indigo-100/80">
-        © 2027 Portal Bersepadu Mesyuarat Penyelarasan Unit J & IO • The Pearl Hotel, Kuala Lumpur
+      <footer className="text-center py-6 px-4 text-xs text-indigo-100 mt-8 bg-gradient-to-r from-indigo-950/85 via-purple-900/75 to-sky-900/80 border-t border-indigo-800/40">
+        <p className="font-medium">© 2027 Portal Bersepadu Mesyuarat Penyelarasan Unit J & IO</p>
+        <p className="mt-1 text-indigo-200/90">The Pearl Hotel, Kuala Lumpur</p>
       </footer>
     </div>
   );
