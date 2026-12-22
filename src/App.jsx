@@ -1208,7 +1208,7 @@ export default function App() {
                     </p>
 
                     {/* Tandatangan Asal (Fail PNG Lut Sinar) */}
-                    <div className="mt-10 flex flex-col items-center justify-center">
+                    <div className="mt-10 flex flex-col items-center justify-center relative">
                       <img
                         src="/signature.png"
                         alt="Tandatangan Setiausaha Bahagian (J)"
@@ -1217,6 +1217,22 @@ export default function App() {
                       <div className="w-56 border-b border-slate-500 mb-2"></div>
                       <p className="text-sm font-bold text-slate-900">Marlia binti Mamat</p>
                       <p className="text-sm font-semibold text-slate-700">Setiausaha Bahagian (J)</p>
+
+                      {/* Logo Certificate Seal Emas (Latar Belakang Lut Sinar) */}
+                      <img
+                        src="/cert-seal.jpg"
+                        alt="Mohor Rasmi Sijil"
+                        className="hidden sm:block absolute right-0 md:right-4 bottom-0 h-24 md:h-32 w-auto object-contain mix-blend-multiply pointer-events-none select-none"
+                      />
+                    </div>
+
+                    {/* Paparan Seal untuk skrin telefon kecil supaya tidak bertindih dengan teks */}
+                    <div className="sm:hidden mt-6 flex justify-center">
+                      <img
+                        src="/cert-seal.jpg"
+                        alt="Mohor Rasmi Sijil"
+                        className="h-24 w-auto object-contain mix-blend-multiply pointer-events-none select-none"
+                      />
                     </div>
                   </div>
                 </div>
