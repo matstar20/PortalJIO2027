@@ -811,7 +811,7 @@ export default function App() {
                           <div className="text-xs font-bold text-indigo-600 mb-0.5">{sesi.time}</div>
                           <h3 className="font-bold text-sm text-slate-800">{sesi.title}</h3>
                           <p className="text-xs text-slate-500 mt-1">
-                            {sesi.location} • Penceramah/Pengendali: {sesi.speaker}
+                            {sesi.location} • Penceramah: {sesi.speaker}
                           </p>
                         </div>
                         {sesi.noAttendance ? (
