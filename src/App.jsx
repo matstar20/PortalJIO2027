@@ -236,6 +236,23 @@ export default function App() {
     localStorage.setItem('ujio_enable_feedback_cert', enableFeedbackAndCert ? 'true' : 'false');
   }, [enableFeedbackAndCert]);
 
+  // Baca status global suis Maklum Balas & E-Sijil daripada Google Sheets apabila portal dibuka
+  useEffect(() => {
+    const fetchGlobalSettings = async () => {
+      if (!gasUrl || !gasUrl.trim()) return;
+      try {
+        const res = await fetch(gasUrl.trim());
+        const data = await res.json();
+        if (typeof data.enableFeedbackAndCert === 'boolean') {
+          setEnableFeedbackAndCert(data.enableFeedbackAndCert);
+        }
+      } catch (err) {
+        // Jika offline atau ralat rangkaian, kekalkan nilai lokal sedia ada
+      }
+    };
+    fetchGlobalSettings();
+  }, [gasUrl]);
+
   useEffect(() => {
     localStorage.setItem('ujio_session_codes', JSON.stringify(sessionCodes));
   }, [sessionCodes]);
@@ -346,6 +363,21 @@ export default function App() {
     }
   };
 
+  const handleToggleFeedbackAndCert = async (checked) => {
+    setEnableFeedbackAndCert(checked);
+    await sendToGas({
+      action: 'simpanTetapan',
+      enableFeedbackAndCert: checked,
+      masa: new Date().toLocaleString('ms-MY'),
+    });
+    showToast(
+      checked
+        ? 'Tab Maklum Balas & E-Sijil kini DIBUKA untuk semua peserta!'
+        : 'Tab Maklum Balas & E-Sijil kini DITUTUP untuk semua peserta.',
+      'success'
+    );
+  };
+
   // Tab Maklum Balas & E-Sijil hanya aktif apabila diaktifkan oleh Admin (Tetapan Urus Setia)
   const isFeedbackOpen = enableFeedbackAndCert;
   const isCertificateOpen = enableFeedbackAndCert && feedbackDone;
@@ -371,7 +403,20 @@ export default function App() {
         .font-cert-serif {
           font-family: 'Playfair Display', serif;
         }
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
         @media print {
+          html, body {
+            width: 297mm;
+            height: 210mm;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
           body * {
             visibility: hidden;
           }
@@ -381,12 +426,17 @@ export default function App() {
           #certificate-print-area {
             position: fixed;
             inset: 0;
-            width: 100%;
-            margin: 0;
-            padding: 24px;
+            width: 297mm !important;
+            height: 210mm !important;
+            margin: 0 !important;
+            padding: 12mm !important;
+            box-sizing: border-box !important;
             box-shadow: none !important;
             border-radius: 0 !important;
             background: white !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
           }
         }
       `}</style>
@@ -631,7 +681,7 @@ export default function App() {
                       <input
                         type="checkbox"
                         checked={enableFeedbackAndCert}
-                        onChange={(e) => setEnableFeedbackAndCert(e.target.checked)}
+                        onChange={(e) => handleToggleFeedbackAndCert(e.target.checked)}
                         className="sr-only peer"
                       />
                       <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-emerald-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
